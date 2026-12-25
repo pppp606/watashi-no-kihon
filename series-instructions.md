@@ -73,7 +73,7 @@
 - APIキーはソース、UserDefaults、ログ、Git に入れない。端末ではキーチェーンに保存する。
 - キーは「私のAPI」で一度入れ、シリーズで共有する（キーチェーンのアクセスグループ `X533C52QFM.watashi.shared`）。各アプリにキーの入力欄は置かない。
 - LLM のモデルを選ぶ評価では、Anthropic・OpenAI・Gemini を候補に入れる（まだ使っていないプロバイダーも外さない）。私のAPI には3社のキーと単価を置いておく。
-- 各アプリは LLM を呼ぶたびにトークン数を App Group `group.local.watashi.shared` に記録し、私のAPI で決めた月の上限に達したら呼ばない。決まりの正本は `watashi-no-api/Packages/APIKit/Sources/SeriesShared/SeriesShared.swift` で、各アプリに同じ内容を写す。
+- 各アプリは LLM を呼ぶたびにトークン数を App Group `group.local.watashi.shared` に記録し、私のAPI で決めた月の上限に達したら呼ばない。決まりは watashi-no-kihon の Swift パッケージ `SeriesShared` にあり、各アプリはそれを参照する。
 - アクセスグループの先頭にはアプリ自身のグループを置く（前の版で保存したキーを読めるように）。App Group を付けたら、SwiftData の保存先を `ModelConfiguration(groupContainer: .none)` でアプリの場所に固定する（既定では共有の場所に移り、記録が見えなくなる）。
 - 開発中のキーは `.env.local` に置き、テストを実行するときに環境変数として渡すだけにする。出力に表示しない。
 - GitHub のリポジトリは公開で作ってよい（私の山・私のラン・私のAPI・この基本は公開）。コミットの前に、APIキー・鍵・`.env*`・個人情報が含まれていないことを確かめる。コミット・プッシュは頼まれたときだけ。
@@ -99,5 +99,5 @@
 - 実機（iPhone）には、接続されたら入れて確認してもらう。Mac での確認と実機での確認を区別して報告する。iPhone がロックされていると起動できないので、そのときは本人に開いてもらう。
 - 画面を確かめるためのサンプルの記録を、それらしい量と中身で作れるようにする（起動引数 `-loadSample` など。記録が空のときだけ入れる）。画面やタブを直接開く起動引数も用意する。
 - README は変更のたびに更新する（画面に書かない説明はここに書く）。AGENTS.md も決まったことに合わせて直す。
-- シリーズ共通の決まり（このファイル）とデザイン（`watashi-ui.md`）は watashi-no-kihon だけに置き、各アプリには写さない。各アプリは ~/Dev に watashi-no-kihon と並べて置き、AGENTS.md の冒頭で `../watashi-no-kihon/` のファイルを読むよう書く。アプリで決まったことのうちシリーズに広げるものは、ここに書き足す。
+- シリーズ共通の決まり（このファイル）とデザイン（`watashi-ui.md`）は watashi-no-kihon だけに置き、各アプリには写さない。共通のコード（`SeriesShared`・`WatashiUI`）も watashi-no-kihon の Swift パッケージに置き、各アプリは project.yml とパッケージの Package.swift でフォルダの場所（`../watashi-no-kihon`）を参照する。部品をアプリごとに変えたいときは、写して直さず、引数を足して既定の動きを変えないようにする。各アプリは ~/Dev に watashi-no-kihon と並べて置き、AGENTS.md の冒頭で `../watashi-no-kihon/` のファイルを読むよう書く。アプリで決まったことのうちシリーズに広げるものは、ここに書き足す。
 - 紹介動画をアプリごとに同じ型で作る（Remotion。型は `watashi-ui.md`）。動画はリポジトリに入れず手元に置く。
