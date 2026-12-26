@@ -1,0 +1,327 @@
+{
+ "fps": 30,
+ "seconds": {
+  "title": 4,
+  "problem": 9,
+  "cause": 9,
+  "timeline": 12,
+  "findings": 10,
+  "effect": 8,
+  "checks": 7
+ },
+ "scenes": [
+  {
+   "type": "title",
+   "repo": "pppp606/watashi-no-run",
+   "number": 1,
+   "title": "起動しただけでは読み上げ方を LLM に聞かない",
+   "branch": "fix/no-llm-on-launch",
+   "stats": ""
+  },
+  {
+   "type": "problem",
+   "heading": "問題：起動するたびに LLM を呼んでいた",
+   "lines": [
+    "12/25〜26 の私のランの LLM 利用 31回・約84円",
+    "そのうち、アプリを起動しただけの呼び出しが 4回・約12円"
+   ],
+   "bars": [
+    {
+     "label": "20:41",
+     "yen": 2.51,
+     "kind": "pre"
+    },
+    {
+     "label": "",
+     "yen": 2.73,
+     "kind": "pre"
+    },
+    {
+     "label": "",
+     "yen": 2.79,
+     "kind": "pre"
+    },
+    {
+     "label": "",
+     "yen": 2.85,
+     "kind": "pre"
+    },
+    {
+     "label": "",
+     "yen": 3.04,
+     "kind": "pre"
+    },
+    {
+     "label": "",
+     "yen": 3.02,
+     "kind": "pre"
+    },
+    {
+     "label": "",
+     "yen": 3.04,
+     "kind": "pre"
+    },
+    {
+     "label": "22:16",
+     "yen": 6.24,
+     "kind": "run"
+    },
+    {
+     "label": "",
+     "yen": 1.84,
+     "kind": "run"
+    },
+    {
+     "label": "",
+     "yen": 2.04,
+     "kind": "run"
+    },
+    {
+     "label": "",
+     "yen": 2.15,
+     "kind": "run"
+    },
+    {
+     "label": "",
+     "yen": 1.45,
+     "kind": "run"
+    },
+    {
+     "label": "",
+     "yen": 1.49,
+     "kind": "run"
+    },
+    {
+     "label": "",
+     "yen": 1.63,
+     "kind": "run"
+    },
+    {
+     "label": "",
+     "yen": 2.23,
+     "kind": "run"
+    },
+    {
+     "label": "",
+     "yen": 2.45,
+     "kind": "run"
+    },
+    {
+     "label": "",
+     "yen": 1.63,
+     "kind": "run"
+    },
+    {
+     "label": "",
+     "yen": 1.58,
+     "kind": "run"
+    },
+    {
+     "label": "",
+     "yen": 1.56,
+     "kind": "run"
+    },
+    {
+     "label": "23:10",
+     "yen": 2.32,
+     "kind": "after"
+    },
+    {
+     "label": "",
+     "yen": 2.76,
+     "kind": "after"
+    },
+    {
+     "label": "",
+     "yen": 3.01,
+     "kind": "after"
+    },
+    {
+     "label": "",
+     "yen": 5.17,
+     "kind": "after"
+    },
+    {
+     "label": "",
+     "yen": 2.39,
+     "kind": "after"
+    },
+    {
+     "label": "",
+     "yen": 2.69,
+     "kind": "after"
+    },
+    {
+     "label": "23:57",
+     "yen": 2.87,
+     "kind": "launch"
+    },
+    {
+     "label": "",
+     "yen": 3.48,
+     "kind": "after"
+    },
+    {
+     "label": "",
+     "yen": 4.11,
+     "kind": "after"
+    },
+    {
+     "label": "",
+     "yen": 3.32,
+     "kind": "launch"
+    },
+    {
+     "label": "07:34",
+     "yen": 2.86,
+     "kind": "launch"
+    },
+    {
+     "label": "",
+     "yen": 2.99,
+     "kind": "launch"
+    }
+   ],
+   "legend": {
+    "launch": "起動時",
+    "run": "走行中",
+    "pre": "走る前・走った後"
+   },
+   "highlight": "launch",
+   "total": "1回 約3円 × 起動のたび"
+  },
+  {
+   "type": "cause",
+   "heading": "なぜ起動のたびに呼んでいたか",
+   "steps": [
+    {
+     "title": "ラン画面が出るたびに、読み上げ方を決め直していた",
+     "note": "起動直後にもラン画面が出る"
+    },
+    {
+     "title": "前に決めた結果を覚えていなかった",
+     "note": "アプリを閉じると忘れるので、同じ文章でも「まだ決めていない」と判断"
+    },
+    {
+     "title": "そのたびに LLM に聞いていた",
+     "note": "1回 約3円。文章が空でも聞いていた"
+    }
+   ]
+  },
+  {
+   "type": "timeline",
+   "heading": "いつ LLM を呼ぶか",
+   "columns": [
+    "起動",
+    "文章を送る",
+    "開始ボタン",
+    "10秒数える",
+    "走り始め"
+   ],
+   "lanes": [
+    {
+     "label": "前",
+     "cells": [
+      {
+       "text": "毎回聞く",
+       "llm": true
+      },
+      {
+       "text": "聞く",
+       "llm": true
+      },
+      {
+       "text": ""
+      },
+      {
+       "text": ""
+      },
+      {
+       "text": "送っていなければ聞く（一言が遅れる）",
+       "llm": true
+      }
+     ]
+    },
+    {
+     "label": "後",
+     "cells": [
+      {
+       "text": "前回の文章から端末で作る",
+       "local": true
+      },
+      {
+       "text": "聞く",
+       "llm": true
+      },
+      {
+       "text": "送っていなければ聞き始める",
+       "llm": true
+      },
+      {
+       "text": "この間に届く"
+      },
+      {
+       "text": "すぐ開始の一言"
+      }
+     ]
+    }
+   ],
+   "note": "= LLM を呼ぶ（1回 約3円）"
+  },
+  {
+   "type": "findings",
+   "heading": "レビューで直したこと",
+   "items": [
+    {
+     "level": "対応済み",
+     "title": "文章が空なら、送信ボタンを押せないように",
+     "detail": "走り終えると文章は空に戻る。送るものがないのに「未送信」に見えていた"
+    },
+    {
+     "level": "対応済み",
+     "title": "数えている10秒で読み上げ方を決める",
+     "detail": "走り始めに開始の一言が間に合う。間に合わなくても二度は呼ばないので、費用は同じ"
+    },
+    {
+     "level": "対応済み",
+     "title": "コードの説明のずれを直した",
+     "detail": "動きには影響しない"
+    }
+   ]
+  },
+  {
+   "type": "effect",
+   "heading": "効果",
+   "items": [
+    {
+     "label": "起動するたび",
+     "before": "約3円",
+     "after": "0円"
+    },
+    {
+     "label": "走る前に文章を直すたび",
+     "before": "約3円",
+     "after": "送ったときだけ"
+    },
+    {
+     "label": "1回のラン（見込み）",
+     "before": "約73円",
+     "after": "約45〜50円"
+    }
+   ],
+   "note": "「走る前に文章を直すたび」は前日の送信ボタンで直った分も含む"
+  },
+  {
+   "type": "checks",
+   "heading": "確認",
+   "done": [
+    "起動しただけでは呼ばない（シミュレータで記録が増えない）",
+    "カウントダウンから開始：呼び出し1回、開始の一言が間に合った",
+    "実機向けビルド成功・iPhone に入れた"
+   ],
+   "todo": [
+    "10秒で届かなかったときに、届いた結果を使うこと"
+   ]
+  }
+ ]
+}

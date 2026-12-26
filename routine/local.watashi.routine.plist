@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>local.watashi.routine</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/zsh</string><string>HOME_DIR/Dev/watashi-no-kihon/routine/run.sh</string></array>
+  <!-- ログインしたときと、10〜21時の毎時5分。run.sh が「10時以降・その日まだ・iPhone が見つかる」を確かめる -->
+  <key>RunAtLoad</key><true/>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Minute</key><integer>5</integer><key>Hour</key><integer>10</integer></dict>
+    <dict><key>Minute</key><integer>5</integer><key>Hour</key><integer>11</integer></dict>
+    <dict><key>Minute</key><integer>5</integer><key>Hour</key><integer>12</integer></dict>
+    <dict><key>Minute</key><integer>5</integer><key>Hour</key><integer>13</integer></dict>
+    <dict><key>Minute</key><integer>5</integer><key>Hour</key><integer>14</integer></dict>
+    <dict><key>Minute</key><integer>5</integer><key>Hour</key><integer>15</integer></dict>
+    <dict><key>Minute</key><integer>5</integer><key>Hour</key><integer>16</integer></dict>
+    <dict><key>Minute</key><integer>5</integer><key>Hour</key><integer>17</integer></dict>
+    <dict><key>Minute</key><integer>5</integer><key>Hour</key><integer>18</integer></dict>
+    <dict><key>Minute</key><integer>5</integer><key>Hour</key><integer>19</integer></dict>
+    <dict><key>Minute</key><integer>5</integer><key>Hour</key><integer>20</integer></dict>
+    <dict><key>Minute</key><integer>5</integer><key>Hour</key><integer>21</integer></dict>
+  </array>
+  <key>StandardOutPath</key><string>HOME_DIR/Dev/.watashi-routine/logs/launchd.log</string>
+  <key>StandardErrorPath</key><string>HOME_DIR/Dev/.watashi-routine/logs/launchd.log</string>
+</dict>
+</plist>

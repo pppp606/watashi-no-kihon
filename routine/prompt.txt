@@ -1,0 +1,2 @@
+今日の定期点検をしてください。手順は ~/Dev/watashi-no-kihon/review-routine.md にあります。最初にそれを読み、書かれているとおりに進めてください。
+今日のログは ~/Dev/.watashi-routine/data/TODAY/ に取り出してあります。最後に報告を ~/Dev/.watashi-routine/reports/TODAY.md に書いてください。

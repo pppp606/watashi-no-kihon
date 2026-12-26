@@ -1,6 +1,5 @@
 // 「私の〇〇」シリーズで共有するもの。私のAPI が管理し、各アプリが読む・書く。
-// このファイルは各アプリに同じ内容で置く（正本は watashi-no-api/Packages/APIKit/Sources/SeriesShared/SeriesShared.swift）。
-// 変えるときは版（SeriesShared.version）を上げ、全アプリへ同じものを写す。
+// 各アプリは watashi-no-kihon のパッケージとして参照する。変えるときは全アプリをビルドしてテストする。
 import Foundation
 import Security
 
@@ -17,8 +16,10 @@ public enum SeriesShared {
     /// キーの名前。provider は "anthropic" / "openAI" / "gemini"
     public static func keyAccount(_ provider: String) -> String { "apiKey.\(provider)" }
 
+    /// 利用の記録と設定の置き場所。環境変数 SERIES_CONTAINER_DIR があればそこ（Mac でのテストの記録を定期点検の帳簿に書くため）
     public static var container: URL? {
-        FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup)
+        if let d = ProcessInfo.processInfo.environment["SERIES_CONTAINER_DIR"], !d.isEmpty { return URL(fileURLWithPath: d, isDirectory: true) }
+        return FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup)
     }
 }
 
