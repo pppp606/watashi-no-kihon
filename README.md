@@ -15,6 +15,8 @@
 | SeriesShared | シリーズで共有する決まり：API キーの置き場所（キーチェーンのアクセスグループ）、LLM の利用の記録（App Group）、単価、月の上限。管理は私のAPI |
 | WatashiUI | シリーズ共通のデザイントークンと汎用コンポーネント（`watashi-ui.md`） |
 | SeriesShared の `SeriesLog` | 利用状況のログ（アプリ自身の場所、30日。文章・地名・位置・キーは書かない） |
+| SeriesShared の `SeriesLink` | アプリごとの外部サービスとの連携の状態と確認日時（App Group）。トークンやアカウントの情報は入れない。私のAPI が一覧に出す |
+| `GoogleAuth/` の SeriesGoogle（別パッケージ） | Google の認証・トークン更新・解除の共通処理。Google の SDK を取り込むので本体と分け、連携するアプリだけが `../watashi-no-kihon/GoogleAuth` を参照する |
 | watashi-routine（実行ファイル、Mac） | 定期点検の道具：その日の LLM の費用、取り出したログの要約 |
 
 各アプリはフォルダの場所で参照する（XcodeGen の `packages: WatashiKihon: path: ../watashi-no-kihon`、パッケージ内からは `.package(path: "../../../watashi-no-kihon")`）。`swift test` で SeriesShared と WatashiUI のテストが走る。
@@ -31,4 +33,5 @@
 
 - [私の山](https://github.com/pppp606/watashi-no-yama)：登山
 - [私のラン](https://github.com/pppp606/watashi-no-run)：ランニング（声のコーチ）
-- [私のAPI](https://github.com/pppp606/watashi-no-api)：LLM の API キーと使用額の管理
+- [私のAPI](https://github.com/pppp606/watashi-no-api)：LLM の API キーと使用額、外部サービスとの連携の管理
+- [私のQR](https://github.com/pppp606/watashi-no-qr)：毎日の QR と、メールで届くチケット
