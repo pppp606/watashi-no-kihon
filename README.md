@@ -4,7 +4,7 @@
 
 | ファイル | 役割 |
 |---|---|
-| series-instructions.md | シリーズ開発時の指示まとめ（画面に置かないもの、画面の作り方、LLM、APIキーとセキュリティ、アイコン、進め方） |
+| series-instructions.md | シリーズ開発時の指示まとめ（画面に置かないもの、画面の作り方、LLM、APIキーとセキュリティ、アイコン、進め方、声） |
 | watashi-ui.md | シリーズ共通のデザイン仕様 |
 | review-routine.md | 毎日の定期点検の手順（iPhone のログ → 直す → PR → 動画） |
 
@@ -35,3 +35,4 @@
 - [私のラン](https://github.com/pppp606/watashi-no-run)：ランニング（声のコーチ）
 - [私のAPI](https://github.com/pppp606/watashi-no-api)：LLM の API キーと使用額、外部サービスとの連携の管理
 - [私のQR](https://github.com/pppp606/watashi-no-qr)：毎日の QR と、メールで届くチケット
+- [私の声](https://github.com/pppp606/watashi-no-koe)：好みの声を作って保存し、ほかのアプリの読み上げに使う
