@@ -31,8 +31,9 @@
 
 ## シリーズのアプリ
 
+- [私のAPI](https://github.com/pppp606/watashi-no-api)：LLM の API キーと使用額、外部サービスとの連携の管理
+- [私の声](https://github.com/pppp606/watashi-no-koe)：好みの声を作って保存し、ほかのアプリの読み上げに使う
 - [私の山](https://github.com/pppp606/watashi-no-yama)：登山
 - [私のラン](https://github.com/pppp606/watashi-no-run)：ランニング（声のコーチ）
-- [私のAPI](https://github.com/pppp606/watashi-no-api)：LLM の API キーと使用額、外部サービスとの連携の管理
 - [私のQR](https://github.com/pppp606/watashi-no-qr)：毎日の QR と、メールで届くチケット
-- [私の声](https://github.com/pppp606/watashi-no-koe)：好みの声を作って保存し、ほかのアプリの読み上げに使う
+- 私のミュージック（非公開）：Amazon Music と radiko を1つのアプリで聴く
