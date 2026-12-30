@@ -96,10 +96,12 @@ public struct SeriesUsage: Codable, Sendable, Equatable {
     public var cacheRead: Int
     public var cacheWrite: Int
     public var output: Int
+    /// まとめて頼む API（Batch）で呼んだとき true。各社とも半額。前の記録にはない
+    public var batch: Bool?
 
-    public init(at: Date, app: String, model: String, input: Int, cacheRead: Int = 0, cacheWrite: Int = 0, output: Int) {
+    public init(at: Date, app: String, model: String, input: Int, cacheRead: Int = 0, cacheWrite: Int = 0, output: Int, batch: Bool? = nil) {
         self.at = at; self.app = app; self.model = model
-        self.input = input; self.cacheRead = cacheRead; self.cacheWrite = cacheWrite; self.output = output
+        self.input = input; self.cacheRead = cacheRead; self.cacheWrite = cacheWrite; self.output = output; self.batch = batch
     }
 }
 
@@ -206,7 +208,7 @@ public struct SeriesSettings: Codable, Sendable, Equatable {
         guard let p = price(for: u.model) else { return nil }
         let plain = max(0, u.input - u.cacheRead - u.cacheWrite)
         let usd = (Double(plain) * p.input + Double(u.cacheRead) * p.cacheRead + Double(u.cacheWrite) * p.cacheWrite + Double(u.output) * p.output) / 1_000_000
-        return usd * yenPerUSD
+        return usd * yenPerUSD * (u.batch == true ? 0.5 : 1)
     }
 
     static func url(_ base: URL?) -> URL? { base?.appendingPathComponent("settings.json") }
