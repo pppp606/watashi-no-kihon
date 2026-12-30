@@ -61,6 +61,16 @@ public struct SeriesKeychain: Sendable {
         return String(data: d, encoding: .utf8)
     }
 
+    /// 最後に書いた日時（なければ・読めなければ nil）。キーの中身は読まない
+    public func savedAt(_ account: String) -> Date? {
+        var q = base(account)
+        q[kSecReturnAttributes as String] = true
+        q[kSecMatchLimit as String] = kSecMatchLimitOne
+        var out: CFTypeRef?
+        guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let a = out as? [String: Any] else { return nil }
+        return a[kSecAttrModificationDate as String] as? Date
+    }
+
     public func write(_ account: String, value: String) throws {
         let data = Data(value.utf8)
         let s = SecItemUpdate(base(account) as CFDictionary, [kSecValueData as String: data] as CFDictionary)
@@ -78,6 +88,18 @@ public struct SeriesKeychain: Sendable {
     public func delete(_ account: String) throws {
         let s = SecItemDelete(base(account) as CFDictionary)
         guard s == errSecSuccess || s == errSecItemNotFound else { throw KeychainError.status(s) }
+    }
+}
+
+/// キーを拒まれたときに各社が返す説明文を、ログに書ける決まった短い語にする（説明文にはキーの一部が入ることがあるので、そのままログに書かない）
+public enum SeriesKeyRejection {
+    public static func reason(_ message: String?) -> String {
+        let m = (message ?? "").lowercased()
+        if m.isEmpty { return "none" }
+        if m.contains("expired") { return "expired" }
+        if m.contains("disabled") || m.contains("inactive") || m.contains("revoked") { return "disabled" }
+        if m.contains("invalid") || m.contains("incorrect") || m.contains("not valid") { return "invalid" }
+        return "other"
     }
 }
 
