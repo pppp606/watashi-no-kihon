@@ -36,4 +36,4 @@
 - [私の山](https://github.com/pppp606/watashi-no-yama)：登山
 - [私のラン](https://github.com/pppp606/watashi-no-run)：ランニング（声のコーチ）
 - [私のQR](https://github.com/pppp606/watashi-no-qr)：毎日の QR と、メールで届くチケット
-- 私のミュージック（非公開）：Amazon Music と radiko を1つのアプリで聴く
+- 私の音楽（非公開）：Amazon Music と radiko を1つのアプリで聴く
